@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do — Productivity Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Reusing your core theme styles */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --gold: #C9A96E; --gold-light: #E8D5B0; --dark: #0D0D0D; --cream: #FAF8F3; --border: rgba(201,169,110,0.2); }
+        body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: #fff; min-height: 100vh; padding-top: 8rem; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 4rem; background: rgba(13,13,13,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); text-decoration: none; }
+        .nav-links { list-style: none; display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 0.85rem; text-transform: uppercase; color: rgba(255,255,255,0.65); text-decoration: none; letter-spacing: 0.12em; }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 2rem; }
+        .header { margin-bottom: 3rem; text-align: center; }
+        .header h1 { font-family: 'Cormorant Garamond', serif; font-size: 3.5rem; font-weight: 300; color: var(--cream); }
+
+        .input-group { display: flex; gap: 1rem; margin-bottom: 2rem; }
+        input { flex: 1; background: transparent; border: 1px solid var(--border); padding: 1rem; color: white; font-family: 'DM Sans'; outline: none; }
+        input:focus { border-color: var(--gold); }
+        .btn-add { background: var(--gold); color: var(--dark); border: none; padding: 0 1.5rem; cursor: pointer; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; }
+
+        .todo-list { list-style: none; }
+        .todo-item { display: flex; align-items: center; justify-content: space-between; padding: 1rem; border-bottom: 1px solid var(--border); transition: 0.3s; }
+        .todo-item:hover { background: rgba(255,255,255,0.02); }
+        .todo-text { flex: 1; cursor: pointer; }
+        .todo-text.completed { text-decoration: line-through; color: var(--gold); opacity: 0.5; }
+        .btn-delete { color: #ff4d4d; background: none; border: none; cursor: pointer; font-size: 0.8rem; opacity: 0.6; }
+        .btn-delete:hover { opacity: 1; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="nav-logo" href="02_body.html">Productivity Hub</a>
+        <ul class="nav-links">
+            <li><a href="02_body.html">Home</a></li>
+            <li><a href="02_to_do_list.html" style="color: var(--gold)">To-Do</a></li>
+            <li><a href="02_notes.html">Notes</a></li>
+            <li><a href="02_motivation.html">Motivation</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="header">
+            <h1>Daily <em>Tasks</em></h1>
+        </div>
+        <div class="input-group">
+            <input type="text" id="todoInput" placeholder="What needs to be done?">
+            <button class="btn-add" onclick="addTodo()">Add Task</button>
+        </div>
+        <ul class="todo-list" id="todoList"></ul>
+    </div>
+
+    <script>
+        const input = document.getElementById('todoInput');
+        const list = document.getElementById('todoList');
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        function render() {
+            list.innerHTML = '';
+            todos.forEach((todo, index) => {
+                const li = document.createElement('li');
+                li.className = 'todo-item';
+                li.innerHTML = `
+                    <span class="todo-text ${todo.done ? 'completed' : ''}" onclick="toggle(${index})">${todo.text}</span>
+                    <button class="btn-delete" onclick="remove(${index})">REMOVE</button>
+                `;
+                list.appendChild(li);
+            });
+            localStorage.setItem('todos', JSON.stringify(todos));
+        }
+
+        function addTodo() {
+            if (input.value.trim()) {
+                todos.push({ text: input.value, done: false });
+                input.value = '';
+                render();
+            }
+        }
+
+        function toggle(index) {
+            todos[index].done = !todos[index].done;
+            render();
+        }
+
+        function remove(index) {
+            todos.splice(index, 1);
+            render();
+        }
+
+        input.addEventListener('keypress', (e) => { if(e.key === 'Enter') addTodo(); });
+        render();
+    </script>
+</body>
+</html>

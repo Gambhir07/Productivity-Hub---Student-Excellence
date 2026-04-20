@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes — Productivity Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --gold: #C9A96E; --dark: #0D0D0D; --cream: #FAF8F3; --border: rgba(201,169,110,0.2); }
+        body { font-family: 'DM Sans', sans-serif; background: var(--dark); color: #fff; min-height: 100vh; padding-top: 8rem; }
+        
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 4rem; background: rgba(13,13,13,0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
+        .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: var(--gold); text-decoration: none; }
+        .nav-links { list-style: none; display: flex; gap: 2.5rem; }
+        .nav-links a { font-size: 0.85rem; text-transform: uppercase; color: rgba(255,255,255,0.65); text-decoration: none; }
+
+        .container { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+        .note-area {
+            width: 100%;
+            min-height: 60vh;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            color: var(--cream);
+            padding: 2rem;
+            font-family: 'DM Sans';
+            font-size: 1.1rem;
+            line-height: 1.8;
+            outline: none;
+            resize: vertical;
+        }
+        .status { margin-top: 1rem; color: var(--gold); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a class="nav-logo" href="02_body.html">Productivity Hub</a>
+        <ul class="nav-links">
+            <li><a href="02_body.html">Home</a></li>
+            <li><a href="02_to_do_list.html">To-Do</a></li>
+            <li><a href="02_notes.html" style="color: var(--gold)">Notes</a></li>
+            <li><a href="02_motivation.html">Motivation</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <textarea class="note-area" id="notePad" placeholder="Begin typing your thoughts..."></textarea>
+        <div class="status" id="saveStatus">Notes helps to define and structure your work better</div>
+    </div>
+
+    <script>
+        const pad = document.getElementById('notePad');
+        const status = document.getElementById('saveStatus');
+
+    
+        pad.value = localStorage.getItem('studentNote') || '';
+
+        pad.addEventListener('input', () => {
+            localStorage.setItem('studentNote', pad.value);
+            status.innerText = "Saving...";
+            setTimeout(() => { status.innerText = "All changes saved"; }, 500);
+        });
+    </script>
+</body>
+</html>
